@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Exam Form Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">Exam Form Portal</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">Welcome, <span id="userName"></span></span>
+                <button class="btn btn-outline-light" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2>Student Dashboard</h2>
+        
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">Submit New Form</h5>
+                        <p class="card-text">Fill and submit exam form online</p>
+                        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#formModal">Submit Form</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-info text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">Upload Documents</h5>
+                        <p class="card-text">Upload exam form and payment receipt</p>
+                        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload Files</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">Track Status</h5>
+                        <p class="card-text">Check your form approval status</p>
+                        <button class="btn btn-light" onclick="loadFormStatus()">View Status</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h3>Your Submitted Forms</h3>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Form ID</th>
+                            <th>Exam Type</th>
+                            <th>Semester</th>
+                            <th>Status</th>
+                            <th>Submitted Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="formsTableBody">
+                        <tr>
+                            <td colspan="6" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Submission Modal -->
+    <div class="modal fade" id="formModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Submit Exam Form</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="examForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Exam Type</label>
+                                <select class="form-select" id="examType" required>
+                                    <option value="">Select Exam Type</option>
+                                    <option value="Regular">Regular</option>
+                                    <option value="Supplementary">Supplementary</option>
+                                    <option value="Improvement">Improvement</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Semester</label>
+                                <select class="form-select" id="semester" required>
+                                    <option value="">Select Semester</option>
+                                    <option value="1">1st Semester</option>
+                                    <option value="2">2nd Semester</option>
+                                    <option value="3">3rd Semester</option>
+                                    <option value="4">4th Semester</option>
+                                    <option value="5">5th Semester</option>
+                                    <option value="6">6th Semester</option>
+                                    <option value="7">7th Semester</option>
+                                    <option value="8">8th Semester</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Exam Year</label>
+                                <input type="number" class="form-control" id="examYear" min="2024" max="2030" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Exam Month</label>
+                                <select class="form-select" id="examMonth" required>
+                                    <option value="">Select Month</option>
+                                    <option value="May">May</option>
+                                    <option value="December">December</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subjects (comma separated)</label>
+                            <textarea class="form-control" id="subjects" rows="3" placeholder="Math, Physics, Chemistry, Biology" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="submitExamForm()">Submit Form</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Documents Modal -->
+    <div class="modal fade" id="uploadModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Documents</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="uploadForm">
+                        <div class="mb-3">
+                            <label class="form-label">Select Form ID</label>
+                            <select class="form-select" id="formIdSelect" required>
+                                <option value="">Select a form</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Exam Form (PDF/Image)</label>
+                            <input type="file" class="form-control" id="examFormFile" accept=".pdf,.jpg,.jpeg,.png" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Payment Receipt (PDF/Image)</label>
+                            <input type="file" class="form-control" id="paymentReceiptFile" accept=".pdf,.jpg,.jpeg,.png" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="uploadDocuments()">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>
